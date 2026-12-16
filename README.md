@@ -178,8 +178,8 @@ scikit-learn version, expect these two methods to differ at that scale.
 
 Please cite the paper and the archived release you used (see also `CITATION.cff`):
 
-* release v2.2.3, the version described in the paper: see the Zenodo record of the
-  concept DOI below (the version DOI is added once Zenodo has archived the release);
+* release v2.2.3, the version described in the paper:
+  [doi:10.5281/zenodo.25304598](https://doi.org/10.5281/zenodo.25304598);
 * release v2.2.2:
   [doi:10.5281/zenodo.24490561](https://doi.org/10.5281/zenodo.24490561);
 * all versions (resolves to the latest):

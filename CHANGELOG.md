@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.2.3 — 2026-12-15
+## 2.2.3 — 2026-12-16
 
 The version described in the paper. Two analyses are added; no experiment was re-run and no
 existing result file, table or number changes.
