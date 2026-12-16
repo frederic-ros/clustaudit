@@ -156,7 +156,7 @@ See `from-scratch` above. The classical experiments take about two hours on a la
 (one thread per step), the deep tier ten to fifteen hours on CPU, and the real-data tier
 downloads 15 datasets from OpenML. Seeds are fixed throughout (42, 123, 456, 789,
 1011). The correspondence between each table of the paper and its script and result
-files is given in Table S22 of the supplementary material and in `analysis/README.md`.
+files is given in Section S10 of the supplementary material and in `analysis/README.md`.
 
 Every run is recorded. When no configuration of a tuning grid yields an admissible
 partition (protocols S and D), the run is kept as a degenerate output, i.e. a
