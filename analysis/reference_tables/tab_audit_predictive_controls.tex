@@ -1,0 +1,12 @@
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Predictor (information, model) & \shortstack{MAE, 70 datasets\\{}[95\% CI]} & MDCGen & HAWKS & \shortstack{ordering,\\all pairs (1599)} & \shortstack{ordering,\\close pairs (607)} \\
+\midrule
+mean, suite (75) & 0.392 [0.369, 0.416] & 0.373 & 0.412 & 0.69 & 0.54 \\
+mean, envelope data (250) & 0.381 [0.355, 0.407] & 0.343 & 0.420 & 0.72 & 0.63 \\
+Silhouette, linear & 0.336 [0.312, 0.357] & 0.264 & 0.407 & 0.73 & 0.69 \\
+Silhouette, 7-NN & 0.309 [0.287, 0.333] & 0.244 & 0.374 & 0.72 & 0.69 \\
+profile, ridge & 0.297 [0.274, 0.318] & 0.297 & 0.296 & 0.68 & 0.68 \\
+profile, 7-NN (envelope) & 0.260 [0.237, 0.284] & 0.284 & 0.236 & 0.67 & 0.54 \\
+\bottomrule
+\end{tabular}

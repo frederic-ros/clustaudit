@@ -338,6 +338,41 @@ def main():
         claim("predictive: mdcgen_gain_vs_sil_hi", 0.005, 0.0005)(lambda: v.get("mdcgen_gain_vs_sil_hi"))
         claim("predictive: gain vs leaderboard CI excludes 0", 1.0, 0.0)(lambda: float(v["gain_vs_bench_lo"] > 0))
         claim("predictive: gain vs Silhouette CI excludes 0", 1.0, 0.0)(lambda: float(v["gain_vs_sil_lo"] > 0))
+
+    # ---------------- predictive controls: one ingredient at a time (audit_value_controls.py) ----------------
+    PC = load("benchmarks/cross-generator/results/predictive_controls_summary.csv")
+    if PC is not None:
+        w = PC.set_index(PC.columns[0])["value"]
+        two = [("all_mae_mean250", 0.38), ("all_mae_sil_knn", 0.31), ("all_mae_prof_knn", 0.26),
+               ("hawks_mae_prof_knn", 0.24), ("hawks_mae_sil_knn", 0.37), ("mdcgen_mae_sil_knn", 0.24), ("mdcgen_mae_prof_knn", 0.28),
+               ("order_close_prof_ridge", 0.68), ("order_close_sil_lin", 0.69), ("order_close_prof_knn", 0.54), ("order_close_mean250", 0.63)]
+        three = []
+        for key, (m, lo, hi) in {"all_gain_prof_knn_over_sil_knn": (0.049, 0.017, 0.082), "hawks_gain_prof_knn_over_sil_knn": (0.138, 0.094, 0.183),
+                                 "mdcgen_gain_prof_knn_over_sil_knn": (-0.040, -0.060, -0.020), "all_gain_mean250_over_mean75": (0.011, 0.006, 0.016),
+                                 "all_gain_prof_knn_over_mean250": (0.121, 0.087, 0.159), "all_gain_sil_knn_over_sil_lin": (0.026, 0.014, 0.039),
+                                 "all_gain_prof_knn_over_prof_ridge": (0.037, 0.014, 0.060), "mdcgen_gain_prof_knn_over_prof_ridge": (0.013, -0.009, 0.033),
+                                 "hawks_gain_prof_knn_over_prof_ridge": (0.060, 0.021, 0.099)}.items():
+            three += [(key, m), (key + "_lo", lo), (key + "_hi", hi)]
+        for key, stated in two:      # two decimals in the text: half a unit of the last digit
+            claim(f"predictive controls: {key}", stated, 0.005)(lambda key=key: w.get(key))
+        for key, stated in three:    # three decimals in the text
+            claim(f"predictive controls: {key}", stated, 0.0005)(lambda key=key: w.get(key))
+
+    # ---------------- spacing of the cluster centres (centre_spacing.py) ----------------
+    CS = load("benchmarks/classical/results/centre_spacing.csv")
+    if CS is not None:
+        def cs(d, mech, p, col, CS=CS):
+            r = CS[(CS.d == d) & (CS.mechanism == mech) & (CS.p_connect == p)]
+            return float(r[col].iloc[0]) if len(r) else None
+        claim("centres: d=20 constructive, mean spacing at p_connect=0.3", 0.50, 0.005)(lambda: cs(20, "constructive", 0.3, "mean"))
+        claim("centres: d=20 constructive, mean spacing at p_connect=0.8", 0.58, 0.005)(lambda: cs(20, "constructive", 0.8, "mean"))
+        claim("centres: d=20 constructive, minimum spacing at p_connect=0.3", 0.36, 0.005)(lambda: cs(20, "constructive", 0.3, "min"))
+        # exactly 0.305 over the 200 seeds, a rounding tie: the table prints 0.30 (the binary value is just below 0.305)
+        claim("centres: d=20 constructive, minimum spacing at p_connect=0.8", 0.30, 0.0051)(lambda: cs(20, "constructive", 0.8, "min"))
+        claim("centres: switch d=15 -> 16 at p_connect=0.5, change of the mean spacing", 0.03, 0.005)(
+            lambda: cs(16, "constructive", 0.5, "mean") - cs(15, "enumeration", 0.5, "mean"))
+        claim("centres: switch d=15 -> 16 at p_connect=0.5, |change of the minimum spacing| < 0.01", 1.0, 0.0)(
+            lambda: float(abs(cs(16, "constructive", 0.5, "min") - cs(15, "enumeration", 0.5, "min")) < 0.01))
         claim("predictive: MDCGen gain vs Silhouette CI includes 0", 1.0, 0.0)(lambda: float(v["mdcgen_gain_vs_sil_lo"] < 0 < v["mdcgen_gain_vs_sil_hi"]))
     if E6 is not None:
         claim("calibrated hits (of 40)", 39, 0)(lambda: E6[E6.route == "calibrated"].hit.sum())
@@ -494,7 +529,7 @@ def main():
     # ---------------- run ----------------
     # Every claim must be evaluated: a block whose input file is missing registers fewer claims, and
     # that is a failure, not a smaller denominator. Update EXPECTED_CLAIMS when claims are added.
-    EXPECTED_CLAIMS = 267
+    EXPECTED_CLAIMS = 311
     fails = 0; print(f"{'claim':52s} {'paper':>8s} {'data':>8s}  status")
     if len(CLAIMS) != EXPECTED_CLAIMS:
         print(f"only {len(CLAIMS)} of the {EXPECTED_CLAIMS} claims could be set up: input result files are missing")

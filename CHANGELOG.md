@@ -1,8 +1,39 @@
 # Changelog
 
+## 2.2.3 — 2026-12-15
+
+The version described in the paper. Two analyses are added; no experiment was re-run and no
+existing result file, table or number changes.
+
+- `analysis/audit_value_controls.py` (new step `audit_value_controls`, a few seconds): the
+  out-of-generator prediction of `audit_value_v2.py` compares predictors that differ in their
+  information (a constant, the reference Silhouette, the profile), their model (linear or
+  ridge, seven distance-weighted nearest neighbours) and their training data (75 or 250
+  datasets). The new comparison varies one ingredient at a time on the same training and test
+  rows. The training data explain little of the gain over the suite mean (0.381 instead of
+  0.392); with the same nearest-neighbour model, the profile improves on the Silhouette by
+  0.049 [0.017, 0.082] overall, by 0.138 on HAWKS, and is worse by 0.040 on MDCGen; a ridge
+  fit on the profile orders close pairs of methods as well as the Silhouette (0.68 against
+  0.69). Table `tab_audit_predictive_controls.tex`, file `predictive_controls_summary.csv`.
+  On the one-dimensional Silhouette, ties between equidistant neighbours are broken by
+  training-row order (a stable sort): scikit-learn's choice among them depends on the
+  processor, and gave slightly different values on Linux and on Windows.
+- `analysis/centre_spacing.py` (new step `centre_spacing`, about two minutes, generator only):
+  the spacing of the cluster centres under the generator's two sampling mechanisms
+  (enumeration up to d = 15, construction beyond). In the constructive scheme `p_connect`
+  sets the mean spacing, not the minimum one; at the switch the mean spacing moves by 0.03 d
+  and the minimum by less than 0.01 d at `p_connect = 0.5`. Table `tab_centre_spacing.tex`,
+  file `benchmarks/classical/results/centre_spacing.csv`.
+- `scripts/reproduce.py`: the two steps are declared, `verify-release` regenerates both
+  tables and both result files and compares them with the shipped ones.
+  The comparison of regenerated result files now compares boolean columns as text (it
+  failed on them).
+- `analysis/audit_paper_claims_v2.py`: 311 claims (44 added).
+- `analysis/README.md`: references to the paper by section rather than by table number.
+
 ## 2.2.2 — 2026-11-24
 
-The version described in the paper. The deep tier is now scored exactly like the
+The version described in the paper until 2.2.3. The deep tier is now scored exactly like the
 classical tier, and was re-run.
 
 - `benchmarks/deep/run_deep_clustering.py`: every partition is evaluated by

@@ -27,7 +27,7 @@ that operational:
 Every result table and data figure of the paper and of its supplement is written by
 a script of this repository from the result files shipped in `benchmarks/*/results/`,
 and every number quoted in the text is re-derived from the same files by
-`analysis/audit_paper_claims_v2.py` (267 checks).
+`analysis/audit_paper_claims_v2.py` (311 checks).
 
 ---
 
@@ -106,7 +106,7 @@ run, every check passed), 1 failure. `--resume` continues an interrupted run.
 ```bash
 python scripts/reproduce.py verify-release         # the whole check of the release (~2 min)
 python analysis/audit_paper_claims_v2.py           # only the paper's numbers (~2 s)
-python analysis/make_pipeline_figure.py            # Figure 3: one dataset through the pipeline (~5 s)
+python analysis/make_pipeline_figure.py            # the pipeline figure: one dataset through the five stages (~5 s)
 clustaudit profile --sklearn iris                  # difficulty profile of any labelled dataset
 ```
 
@@ -178,7 +178,9 @@ scikit-learn version, expect these two methods to differ at that scale.
 
 Please cite the paper and the archived release you used (see also `CITATION.cff`):
 
-* release v2.2.2, the version described in the paper:
+* release v2.2.3, the version described in the paper: see the Zenodo record of the
+  concept DOI below (the version DOI is added once Zenodo has archived the release);
+* release v2.2.2:
   [doi:10.5281/zenodo.24490561](https://doi.org/10.5281/zenodo.24490561);
 * all versions (resolves to the latest):
   [doi:10.5281/zenodo.24239815](https://doi.org/10.5281/zenodo.24239815);
